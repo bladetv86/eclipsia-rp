@@ -438,7 +438,7 @@ img{-webkit-user-drag:none;user-drag:none}
 if(location.hash==='#wiki')history.replaceState(null,'','#linee-guida');
 const go=(id,smooth)=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();history.pushState(null,'','#'+id);go(id,true);setTimeout(()=>go(id,false),700)});
-addEventListener('load',()=>{const id=location.hash.slice(1);if(id&&document.getElementById(id)){go(id,false);setTimeout(()=>go(id,false),500);setTimeout(()=>go(id,false),1500)}});
+addEventListener('load',()=>{const id=location.hash.slice(1)||new URLSearchParams(location.search).get('s')||'';if(id&&document.getElementById(id)){go(id,false);setTimeout(()=>go(id,false),500);setTimeout(()=>go(id,false),1500)}});
 }
 </script>
 <script>
