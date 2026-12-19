@@ -595,11 +595,17 @@ async function loadStaff(){
     <div class="bg">${esc(c.background||'(nessun background)')}</div>
     <label for="n-${esc(c.id)}">Responso per il giocatore (lo vedrà sotto il suo background)</label>
     <textarea id="n-${esc(c.id)}" style="min-height:110px" placeholder="Es. Bel lavoro! Oppure: spiega meglio il rapporto con la famiglia…">${c.status==='submitted'?'':esc(c.staff_note||'')}</textarea>
-    <div class="cta" style="margin-top:14px"><button class="btn p" type="button" data-act="approved">✅ Approva</button><button class="btn" type="button" data-act="changes">✏️ Da modificare</button><button class="btn" type="button" data-act="rejected">❌ Non approvare</button></div>
+    <div class="cta" style="margin-top:14px"><button class="btn p" type="button" data-act="approved">✅ Approva</button><button class="btn" type="button" data-act="changes">✏️ Da modificare</button><button class="btn" type="button" data-act="rejected">❌ Non approvare</button><button class="btn" type="button" data-del-bg="1" style="margin-left:auto;border-color:rgba(255,93,108,.6);color:#ff9aa5">🗑️ Elimina BG</button></div>
     <div class="msg" role="status"></div></details>`).join(''):'<p class="note" style="text-align:center">Nessuna scheda in questa lista.</p>';
   openDeep();
 }
 $('rev').addEventListener('click',async e=>{
+  const x=e.target.closest('button[data-del-bg]');
+  if(x){const d=x.closest('details'),nm=d.querySelector('summary b')?.textContent||'questo background';
+    if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='⚠️ Conferma: elimina per sempre';d.querySelector('.msg').textContent=`Stai per eliminare "${nm}" con tutto lo storico dei responsi. Premi di nuovo per confermare.`;setTimeout(()=>{if(x.isConnected){x.dataset.sure='';x.textContent='🗑️ Elimina BG';d.querySelector('.msg').textContent=''}},6000);return}
+    x.disabled=true;const {error}=await sb.from('characters').delete().eq('id',d.dataset.id);
+    d.querySelector('.msg').textContent=error?'Errore: '+error.message:`"${nm}" eliminato.`;
+    if(!error)setTimeout(loadStaff,900);else x.disabled=false;return}
   const s=e.target.closest('button[data-sort]');
   if(s){const d=s.closest('details'),v=d.querySelector('.sort select').value,rv=d.querySelector('[data-rev]').checked,cid=d.dataset.id;
     const {error}=v?await sb.from('character_sorting').upsert({character_id:cid,house:v,revealed:rv}):await sb.from('character_sorting').delete().eq('character_id',cid);
