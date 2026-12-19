@@ -432,7 +432,15 @@ input,textarea,select,[contenteditable],#staff,#staff *{-webkit-user-select:text
 img{-webkit-user-drag:none;user-drag:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script>if(location.hash==='#wiki')history.replaceState(null,'','#linee-guida'),addEventListener('DOMContentLoaded',()=>document.getElementById('linee-guida')?.scrollIntoView());</script>
+<style>section,header{scroll-margin-top:110px}@media(max-width:720px){section,header{scroll-margin-top:120px}}</style>
+<script>
+{
+if(location.hash==='#wiki')history.replaceState(null,'','#linee-guida');
+const go=(id,smooth)=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();history.pushState(null,'','#'+id);go(id,true);setTimeout(()=>go(id,false),700)});
+addEventListener('load',()=>{const id=location.hash.slice(1);if(id&&document.getElementById(id)){go(id,false);setTimeout(()=>go(id,false),500);setTimeout(()=>go(id,false),1500)}});
+}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i);
