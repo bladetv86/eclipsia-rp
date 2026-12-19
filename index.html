@@ -305,6 +305,8 @@ textarea{min-height:170px;resize:vertical}
           <div><label for="pname">Nome e cognome</label><input id="pname" required minlength="2" maxlength="80"></div>
           <div><label for="pyear">Anno di nascita</label><input id="pyear" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Es. 1876" required></div>
         </div>
+        <label for="pcity">Città di provenienza</label>
+        <input id="pcity" maxlength="80" required placeholder="Es. Hogsmeade, Londra, Edimburgo…">
         <div class="row">
           <div><label for="phouse">Casa preferita</label><select id="phouse"><option>Grifondoro</option><option>Serpeverde</option><option>Corvonero</option><option>Tassorosso</option></select></div>
           <div><label for="pblood">Status di sangue</label><select id="pblood"><option>Purosangue</option><option>Mezzosangue</option><option>Nato babbano</option></select></div>
@@ -465,7 +467,7 @@ const wiki=[
   <li><b>Fear RP.</b> Davanti a un pericolo reale il personaggio reagisce in modo credibile.</li>
   <li><b>Contenuti sensibili.</b> Temi forti solo con il consenso di tutti i partecipanti alla scena.</li>
   <li><b>Segnalazioni.</b> Problemi e dubbi si portano allo staff tramite ticket su Discord.</li></ol>`],
- ['pg','Creazione personaggio',`<h3>Creazione del personaggio</h3><p>Ogni personaggio nasce da una scheda approvata dallo staff. La scheda deve indicare nome, anno di nascita, status di sangue e un background di almeno qualche paragrafo.</p><ul><li>Nella scheda indichi la Casa preferita: è solo una preferenza, la decisione finale spetta al Cappello Parlante.</li><li>Niente parentele con personaggi canonici senza autorizzazione.</li><li><b>Non hai nessun potere magico:</b> sei un semplice studente di 14 anni. Abilità, conoscenze e talenti devono essere quelli di un ragazzo della tua età.</li><li>Puoi avere un solo personaggio principale; i secondari vanno richiesti allo staff.</li></ul>`],
+ ['pg','Creazione personaggio',`<h3>Creazione del personaggio</h3><p>Ogni personaggio nasce da una scheda approvata dallo staff. La scheda deve indicare nome e cognome, anno di nascita, città di provenienza, status di sangue e un background di almeno qualche paragrafo.</p><ul><li>Nella scheda indichi la Casa preferita: è solo una preferenza, la decisione finale spetta al Cappello Parlante.</li><li>Niente parentele con personaggi canonici senza autorizzazione.</li><li><b>Non hai nessun potere magico:</b> sei un semplice studente di 14 anni. Abilità, conoscenze e talenti devono essere quelli di un ragazzo della tua età.</li><li>Puoi avere un solo personaggio principale; i secondari vanno richiesti allo staff.</li></ul>`],
  ['lore','Ambientazione',`<h3>Ambientazione</h3><p>Qui va la lore ufficiale di Eclipsia: l'epoca in cui si gioca, gli eventi che hanno segnato il mondo magico e il ruolo dell'eclisse nella storia del server.</p><p>Si può dividere in sottopagine: cronologia, luoghi, fazioni, personaggi non giocanti dello staff.</p>`],
  ['casate','Case',`<h3>Le Case</h3><p>Ogni studente appartiene a una delle quattro Case. Nella scheda indichi la <b>Casa che preferisci</b>, ma è solo un desiderio: a decidere sarà il <b>Cappello Parlante</b>, in gioco, durante la cerimonia dello Smistamento. Potrebbe confermare la tua scelta… oppure sorprenderti.</p><ul><li><b>Grifondoro</b>: coraggio e audacia.</li><li><b>Serpeverde</b>: ambizione e astuzia.</li><li><b>Corvonero</b>: ingegno e sapere.</li><li><b>Tassorosso</b>: lealtà e dedizione.</li></ul>`],
  ['staff','Staff e sanzioni',`<h3>Staff e sanzioni</h3><p>Lo staff modera le sessioni, approva le schede e gestisce gli eventi. Le sanzioni sono proporzionate alla gravità:</p><ul><li>Richiamo verbale</li><li>Avvertimento scritto</li><li>Sospensione temporanea</li><li>Ban permanente</li></ul>`]
@@ -487,7 +489,7 @@ draw();
 /* Account con Supabase + login Discord */
 const SB_URL='https://miwvepzzykchxpqofpaj.supabase.co',SB_KEY='sb_publishable_71wEr83MaQ3cixsJhGOTIA_xDZrKwiP';
 const ST={draft:'Bozza',submitted:'In attesa',approved:'Approvato',changes:'Da modificare',rejected:'Non approvato'};
-const fields={pname:'name',pyear:'year',phouse:'house',pblood:'blood',pbg:'background'};
+const fields={pname:'name',pyear:'year',pcity:'city',phouse:'house',pblood:'blood',pbg:'background'};
 let sb=null,user=null,prof=null,mine=[],curId=null,flt='submitted';
 const off=t=>{$('offNote').textContent=t};
 try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}})}catch(e){off('Il login non è disponibile in questa anteprima: funziona sul sito online.')}
@@ -555,6 +557,7 @@ function bgCount(){const n=$('pbg').value.trim().length,c=$('bgCnt');c.textConte
 $('pbg').addEventListener('input',bgCount);
 async function saveSheet(status){
   const row={status};for(const [id,k] of Object.entries(fields))row[k]=$(id).value.trim();
+  if(status==='submitted'&&row.city.length<2){smsg('⚠️ Inserisci la città di provenienza del personaggio.');$('pcity').focus();return}
   if(!/^\d{4}$/.test(row.year)){smsg('⚠️ Inserisci l\'anno di nascita del personaggio (4 cifre, es. 1876).');$('pyear').focus();return}
   if(row.name.length<2){smsg('⚠️ Inserisci il nome e cognome del personaggio prima di salvare.');$('pname').focus();return}
   if(status==='submitted'&&row.background.length<200){smsg(`⚠️ Background troppo corto: hai scritto ${row.background.length} caratteri, ne servono almeno 200 per inviarlo allo staff. Puoi intanto salvarlo come bozza.`);$('pbg').focus();return}
@@ -588,7 +591,7 @@ async function loadStaff(){
   if(error){$('rev').innerHTML='<p class="note">Errore: '+esc(error.message)+'</p>';return}
   const so={};if(data.length){const r=await sb.from('character_sorting').select('character_id,house,revealed').in('character_id',data.map(c=>c.id));(r.data||[]).forEach(x=>so[x.character_id]=x)}
   $('rev').innerHTML=data.length?data.map(c=>`<details data-id="${esc(c.id)}"><summary><b>${esc(c.name)}</b><small>di ${esc(c.owner?.username||'giocatore')} · ${new Date(c.updated_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}</small><span class="st ${esc(c.status)}">${ST[c.status]}</span></summary>
-    <p class="meta">Nato nel ${esc(c.year||'—')} · ${esc(c.blood||'')} · Preferenza: <b>${esc(c.house||'—')}</b></p>
+    <p class="meta">Nato nel ${esc(c.year||'—')} · ${esc(c.city||'città ?')} · ${esc(c.blood||'')} · Preferenza: <b>${esc(c.house||'—')}</b></p>
     <div class="sort"><div><label for="h-${esc(c.id)}">Decisione dello staff (segreta al giocatore)</label><select id="h-${esc(c.id)}"><option value="">— Non ancora decisa —</option>${['Grifondoro','Serpeverde','Corvonero','Tassorosso'].map(x=>`<option value="${x}"${(so[c.id]?.house||'')===x?' selected':''}>${x}${x===c.house?' (preferenza)':''}</option>`).join('')}</select></div>
     <label style="display:flex;gap:8px;align-items:center;margin:0 0 10px;font-family:Manrope,sans-serif;letter-spacing:0"><input type="checkbox" style="width:22px;min-height:22px" data-rev ${so[c.id]?.revealed?'checked':''}> Smistamento avvenuto in gioco: mostralo al giocatore</label>
     <button class="btn" type="button" data-sort="1" style="min-height:44px">Salva smistamento</button></div>
