@@ -605,7 +605,9 @@ async function loadStaff(){
     <label style="display:flex;gap:8px;align-items:center;margin:0 0 10px;font-family:Manrope,sans-serif;letter-spacing:0"><input type="checkbox" style="width:22px;min-height:22px" data-rev ${so[c.id]?.revealed?'checked':''}> Smistamento avvenuto in gioco: mostralo al giocatore</label>
     <button class="btn" type="button" data-sort="1" style="min-height:44px">Salva smistamento</button></div>
     ${so[c.id]?`<p class="meta">Stato: ${so[c.id].revealed?'🏰 rivelato al giocatore':'🔒 segreto'} · ${esc(so[c.id].house)}${so[c.id].house===c.house?' (confermata la preferenza)':' (cambiata rispetto alla preferenza)'}</p>`:''}
-    <div class="bg">${esc(c.background||'(nessun background)')}</div>
+    <label for="b-${esc(c.id)}">Background (lo staff può correggerlo)</label>
+    <textarea class="bg" id="b-${esc(c.id)}" maxlength="20000" style="width:100%;min-height:260px;font:16px/1.6 Manrope,sans-serif;resize:vertical">${esc(c.background||'')}</textarea>
+    <div class="cta" style="margin:8px 0 6px"><button class="btn" type="button" data-edit-bg="1" style="min-height:42px">💾 Salva correzioni al testo</button></div>
     <label for="n-${esc(c.id)}">Responso per il giocatore (lo vedrà sotto il suo background)</label>
     <textarea id="n-${esc(c.id)}" style="min-height:110px" placeholder="Es. Bel lavoro! Oppure: spiega meglio il rapporto con la famiglia…">${c.status==='submitted'?'':esc(c.staff_note||'')}</textarea>
     <div class="cta" style="margin-top:14px"><button class="btn p" type="button" data-act="approved">✅ Approva</button><button class="btn" type="button" data-act="changes">✏️ Da modificare</button><button class="btn" type="button" data-act="rejected">❌ Non approvare</button><button class="btn" type="button" data-del-bg="1" style="margin-left:auto;border-color:rgba(255,93,108,.6);color:#ff9aa5">🗑️ Elimina BG</button></div>
@@ -613,6 +615,10 @@ async function loadStaff(){
   openDeep();
 }
 $('rev').addEventListener('click',async e=>{
+  const eb=e.target.closest('button[data-edit-bg]');
+  if(eb){const d=eb.closest('details'),t=d.querySelector('textarea.bg').value;
+    eb.disabled=true;const {error}=await sb.from('characters').update({background:t}).eq('id',d.dataset.id);eb.disabled=false;
+    d.querySelector('.msg').textContent=error?'Errore: '+error.message:'✅ Correzioni al testo salvate. Il giocatore vede la versione aggiornata.';return}
   const x=e.target.closest('button[data-del-bg]');
   if(x){const d=x.closest('details'),nm=d.querySelector('summary b')?.textContent||'questo background';
     if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='⚠️ Conferma: elimina per sempre';d.querySelector('.msg').textContent=`Stai per eliminare "${nm}" con tutto lo storico dei responsi. Premi di nuovo per confermare.`;setTimeout(()=>{if(x.isConnected){x.dataset.sure='';x.textContent='🗑️ Elimina BG';d.querySelector('.msg').textContent=''}},6000);return}
