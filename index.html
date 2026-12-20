@@ -639,6 +639,7 @@ async function onSession(s){
   if(!user){if(deepId()){$('loginMsg').textContent='Accedi con Discord come staff per aprire la scheda.';setTimeout(()=>$('account').scrollIntoView(),400)}prof=null;$('staff').classList.add('hide');$('staffLink').classList.add('hide');nb.lastChild.textContent='Accedi con Discord';return}
   const {data}=await sb.from('profiles').select('*').eq('id',user.id).single();
   prof=data||{username:user.user_metadata?.full_name,role:'player'};
+  try{const r=await sb.functions.invoke('sync-role',{body:{}});if(r.data?.role&&r.data.role!==prof.role)prof.role=r.data.role}catch(e){}
   $('uname').textContent=prof.username||'Giocatore';$('urole').textContent=prof.role==='staff'?'Staff':'Giocatore';
   if(prof.avatar_url)$('ava').src=prof.avatar_url;
   nb.lastChild.textContent=prof.username||'Il mio account';
