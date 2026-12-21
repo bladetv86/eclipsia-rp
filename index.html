@@ -484,16 +484,16 @@ footer nav{justify-content:center}
 </style>
 <style>
 /* Banner integrato nello sfondo, a tutta larghezza */
-.ban{max-width:none!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden;
- -webkit-mask:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);
- -webkit-mask-composite:source-in;mask:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.ban{max-width:1500px!important;width:100%!important;margin:0 auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden;
+ -webkit-mask:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);
+ -webkit-mask-composite:source-in;mask:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
 .ban::after{display:none!important}
-.ban img{height:clamp(220px,31vw,470px)!important;object-position:center 22%!important;animation:banZoom 30s ease-in-out infinite alternate}
+.ban img{height:auto!important;aspect-ratio:3/1;object-fit:cover;object-position:center!important;transform-origin:50% 40%;animation:banZoom 30s ease-in-out infinite alternate}
 @keyframes banZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
-#home .hero{margin-top:clamp(-110px,-6vw,-30px)!important;position:relative;z-index:1}
+#home .hero{margin-top:clamp(-60px,-3vw,-10px)!important;position:relative;z-index:1}
 #home .hero h1{text-shadow:0 4px 30px rgba(5,2,12,.9)}
 #home .emb{display:none!important}
-@media(max-width:600px){.ban img{height:46vw!important;object-position:center!important}#home .hero{margin-top:-24px!important}}
+@media(max-width:600px){#home .hero{margin-top:-8px!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>section,header{scroll-margin-top:24px}@media(max-width:720px){section,header{scroll-margin-top:40px}}</style>
