@@ -33,6 +33,7 @@ h2::after{content:"✦";display:block;margin:14px auto 0;width:min(260px,70%);fo
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="eclipse" aria-hidden="true"><div class="glow"></div><div class="rays"></div><div class="corona"></div><div class="disc"></div><div class="gem"></div></div>
 
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(20,10,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -465,6 +466,22 @@ footer nav{justify-content:center}
   nav ul{order:3;width:100%;justify-content:center;flex-wrap:wrap!important;overflow:visible!important;gap:2px 4px;padding-bottom:6px}
   nav ul a{padding:6px 8px!important;font-size:12px!important;letter-spacing:.04em!important}
 }
+</style>
+<style>
+/* Sfondo: eclissi viola e verde */
+body{background:radial-gradient(120% 70% at 50% 0%,#140a2a 0%,#0a0616 45%,#06040d 100%) fixed!important}
+#home::after{display:none!important}
+#eclipse{position:fixed;left:50%;top:9vh;width:min(70vw,640px);aspect-ratio:1;transform:translateX(-50%);z-index:-1;pointer-events:none}
+#eclipse .glow{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(139,77,255,.42) 0%,rgba(139,77,255,.18) 30%,rgba(69,214,143,.08) 45%,transparent 65%);animation:ecGlow 7s ease-in-out infinite alternate}
+#eclipse .rays{position:absolute;inset:-38%;border-radius:50%;background:repeating-conic-gradient(from 8deg,rgba(181,140,255,.20) 0deg 3deg,transparent 3deg 11deg,rgba(124,240,180,.14) 11deg 13deg,transparent 13deg 22deg);-webkit-mask:radial-gradient(circle,transparent 34%,#000 37%,rgba(0,0,0,.5) 50%,transparent 70%);mask:radial-gradient(circle,transparent 34%,#000 37%,rgba(0,0,0,.5) 50%,transparent 70%);filter:blur(2px);animation:ecSpin 160s linear infinite}
+#eclipse .corona{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,transparent 40%,rgba(200,255,230,.9) 41.2%,rgba(124,240,180,.75) 42.5%,rgba(139,77,255,.6) 46%,rgba(139,77,255,.22) 54%,transparent 66%);filter:blur(3px);animation:ecPulse 5s ease-in-out infinite alternate}
+#eclipse .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 36%,#1a1030 0%,#08040f 55%,#020104 100%);box-shadow:inset -18px -22px 60px rgba(0,0,0,.9),inset 10px 12px 40px rgba(139,77,255,.18),0 0 0 1.5px rgba(214,255,236,.75),0 0 16px 3px rgba(124,240,180,.6),0 0 60px 16px rgba(139,77,255,.55),0 0 140px 40px rgba(139,77,255,.25)}
+#eclipse .gem{position:absolute;left:81%;top:9.5%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0%,#d8ffef 22%,rgba(124,240,180,.7) 45%,transparent 72%);filter:blur(1px);box-shadow:0 0 40px 14px rgba(124,240,180,.55),0 0 90px 30px rgba(139,77,255,.35);animation:ecGem 4s ease-in-out infinite alternate}
+@keyframes ecGlow{to{opacity:.7;transform:scale(1.06)}}
+@keyframes ecPulse{to{opacity:.75;transform:scale(1.025)}}
+@keyframes ecSpin{to{transform:rotate(360deg)}}
+@keyframes ecGem{to{opacity:.65;transform:scale(.85)}}
+@media(max-width:720px){#eclipse{width:96vw;top:14vh}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>section,header{scroll-margin-top:24px}@media(max-width:720px){section,header{scroll-margin-top:40px}}</style>
