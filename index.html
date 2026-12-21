@@ -33,6 +33,7 @@ h2::after{content:"✦";display:block;margin:14px auto 0;width:min(260px,70%);fo
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="waves" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><linearGradient id="wv1" x1="0" x2="1"><stop offset="0" stop-color="#8b4dff" stop-opacity="0"/><stop offset=".3" stop-color="#8b4dff" stop-opacity=".55"/><stop offset=".55" stop-color="#5cf2a8" stop-opacity=".6"/><stop offset=".8" stop-color="#8b4dff" stop-opacity=".5"/><stop offset="1" stop-color="#8b4dff" stop-opacity="0"/></linearGradient><linearGradient id="wv2" x1="0" x2="1"><stop offset="0" stop-color="#5cf2a8" stop-opacity="0"/><stop offset=".35" stop-color="#5cf2a8" stop-opacity=".6"/><stop offset=".65" stop-color="#b58cff" stop-opacity=".5"/><stop offset="1" stop-color="#45d68f" stop-opacity="0"/></linearGradient><filter id="wblur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></defs><g filter="url(#wblur)"><g class="w a"><path class="" fill="url(#wv1)" d="M0 250 C240 140 480 140 720 250 C960 360 1200 360 1440 250 C1680 140 1920 140 2160 250 C2400 360 2640 360 2880 250 L2880 370 C2640 436.0 2400 436.0 2160 370 C1920 304.0 1680 304.0 1440 370 C1200 436.0 960 436.0 720 370 C480 304.0 240 304.0 0 370 Z"/></g><g class="w b"><path class="" fill="url(#wv2)" d="M0 470 C240 330 480 330 720 470 C960 610 1200 610 1440 470 C1680 330 1920 330 2160 470 C2400 610 2640 610 2880 470 L2880 590 C2640 674.0 2400 674.0 2160 590 C1920 506.0 1680 506.0 1440 590 C1200 674.0 960 674.0 720 590 C480 506.0 240 506.0 0 590 Z"/></g><g class="w c"><path class="" fill="url(#wv1)" d="M0 680 C240 580 480 580 720 680 C960 780 1200 780 1440 680 C1680 580 1920 580 2160 680 C2400 780 2640 780 2880 680 L2880 800 C2640 860.0 2400 860.0 2160 800 C1920 740.0 1680 740.0 1440 800 C1200 860.0 960 860.0 720 800 C480 740.0 240 740.0 0 800 Z"/></g></g></svg></div>
 
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(20,10,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -482,6 +483,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 @keyframes ecSpin{to{transform:rotate(360deg)}}
 @keyframes ecGem{to{opacity:.65;transform:scale(.85)}}
 @media(max-width:600px){.emb{display:block!important;width:min(240px,62%)!important;margin-top:8px!important}}
+</style>
+<style>
+#waves{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.85;mix-blend-mode:screen}
+#waves svg{position:absolute;left:0;top:0;width:200%;height:100%}
+#waves .w{animation:wvx 38s linear infinite}
+#waves .b{animation-duration:52s;animation-direction:reverse;opacity:.8}
+#waves .c{animation-duration:64s;opacity:.7}
+#waves .w path{animation:wvy 9s ease-in-out infinite alternate;transform-box:fill-box}
+#waves .b path{animation-duration:12s}
+#waves .c path{animation-duration:15s}
+@keyframes wvx{to{transform:translateX(-1440px)}}
+@keyframes wvy{from{transform:translateY(-30px) scaleY(.85)}to{transform:translateY(30px) scaleY(1.15)}}
+@media(prefers-reduced-motion:reduce){#waves .w,#waves .w path{animation:none}}
+@media(max-width:720px){#waves{opacity:.7}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>section,header{scroll-margin-top:24px}@media(max-width:720px){section,header{scroll-margin-top:40px}}</style>
