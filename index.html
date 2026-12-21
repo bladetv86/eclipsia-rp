@@ -495,6 +495,18 @@ footer nav{justify-content:center}
 #home .emb{display:none!important}
 @media(max-width:600px){#home .hero{margin-top:-8px!important}}
 </style>
+<style>
+/* Menu su una riga anche da loggato */
+@media(min-width:721px){
+nav .w{flex-wrap:nowrap!important;justify-content:space-between!important;gap:10px!important}
+nav ul{flex-wrap:nowrap!important;margin-left:auto;gap:0!important}
+nav ul a{padding:10px 10px!important;white-space:nowrap}
+nav .dc{flex:0 1 auto;min-width:0;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .dc svg{flex:none}
+}
+@media(min-width:721px) and (max-width:1280px){nav ul a{padding:10px 7px!important;font-size:13px!important;letter-spacing:.02em!important}nav .dc{max-width:200px;font-size:13px}nav .logo span,nav .logo b{font-size:15px}}
+@media(min-width:721px) and (max-width:1060px){nav ul a{padding:8px 5px!important;font-size:12px!important}nav .dc{font-size:0!important;gap:0!important;padding:0 14px!important;max-width:none}nav .dc svg{width:22px;height:22px}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>section,header{scroll-margin-top:24px}@media(max-width:720px){section,header{scroll-margin-top:40px}}</style>
 <script>
