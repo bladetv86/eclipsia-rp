@@ -482,6 +482,19 @@ footer nav{justify-content:center}
 @keyframes wglow{from{filter:brightness(.7) saturate(1)}to{filter:brightness(1.35) saturate(1.3)}}
 @media(prefers-reduced-motion:reduce){#waves .wl{animation:wbob 14s ease-in-out infinite alternate!important}#waves .wv{animation:wslide 30s linear infinite!important}#waves .wl2 .wv{animation-direction:reverse!important}}
 </style>
+<style>
+/* Banner integrato nello sfondo, a tutta larghezza */
+.ban{max-width:none!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden;
+ -webkit-mask:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);
+ -webkit-mask-composite:source-in;mask:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%),linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.ban::after{display:none!important}
+.ban img{height:clamp(240px,40vw,620px)!important;object-position:center 22%!important;animation:banZoom 30s ease-in-out infinite alternate}
+@keyframes banZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+#home .hero{margin-top:clamp(-150px,-8vw,-40px)!important;position:relative;z-index:1}
+#home .hero h1{text-shadow:0 4px 30px rgba(5,2,12,.9)}
+#home .emb{display:none!important}
+@media(max-width:600px){.ban img{height:46vw!important;object-position:center!important}#home .hero{margin-top:-24px!important}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>section,header{scroll-margin-top:24px}@media(max-width:720px){section,header{scroll-margin-top:40px}}</style>
 <script>
